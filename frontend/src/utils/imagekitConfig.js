@@ -13,14 +13,31 @@ export const imagekit = new ImageKit({
  * Returns { token, signature, expire }.
  */
 export const getImageKitAuth = async () => {
-  const response = await fetch("http://localhost:8000/api/imagekit-auth");
-  if (!response.ok) {
-    throw new Error(`ImageKit auth request failed: ${response.status} ${response.statusText}`);
+  try {
+    // 1. Grab the token saved during login
+    const token = localStorage.getItem('access_token');
+
+    // 2. Pass the token in the Authorization header
+    const response = await fetch('http://localhost:8000/api/imagekit-auth', {
+      headers: {
+        'Authorization': `Bearer ${token}`
+      }
+    });
+
+    if (!response.ok) {
+      const errorText = await response.text();
+      throw new Error(`Request failed with status ${response.status}: ${errorText}`);
+    }
+
+    const data = await response.json();
+    // ImageKit expects token, signature, and expire
+    return { 
+      token: data.token, 
+      signature: data.signature, 
+      expire: data.expire 
+    };
+  } catch (error) {
+    console.error("ImageKit authentication error:", error);
+    throw new Error(`Authentication request failed: ${error.message}`);
   }
-  const authParams = await response.json();
-  // Validate that the backend returned the required fields
-  if (!authParams.token || !authParams.signature || !authParams.expire) {
-    throw new Error("ImageKit auth response is missing required fields (token, signature, expire).");
-  }
-  return authParams;
 };
