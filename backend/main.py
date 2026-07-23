@@ -33,7 +33,7 @@ app = FastAPI(title="Portfolio API")
 # Configure CORS to accept requests from the React frontend
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:5173"],
+    allow_origins=["*"],
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],

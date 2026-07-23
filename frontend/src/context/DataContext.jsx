@@ -4,7 +4,7 @@ import { resumeUrl as initialResume, profileImageUrl as initialProfileImage } fr
 
 // Configure Axios base instance
 const api = axios.create({
-  baseURL: 'http://localhost:8000',
+  baseURL: 'https://portfolio-fullstack-jri9.onrender.com',
 });
 
 // --- Axios Interceptor: Auto-attach JWT token ---
