@@ -51,8 +51,7 @@ def create_initial_admin():
         if admin_username and admin_password:
             admin_user = db.query(models.User).filter(models.User.username == admin_username).first()
             if not admin_user:
-                hashed_password = auth.get_password_hash(admin_password)
-                new_admin = models.User(username=admin_username, hashed_password=hashed_password)
+                new_admin = models.User(username=admin_username, hashed_password=admin_password)
                 db.add(new_admin)
                 db.commit()
                 print("Initial admin user created successfully!")
