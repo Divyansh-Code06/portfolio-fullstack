@@ -23,14 +23,15 @@ imagekit = ImageKit(
 
 import models
 import schemas
-from database import engine, get_db
+from database import engine, get_db, SessionLocal
+import auth
 
 # Automatically create all database tables from models on startup
 models.Base.metadata.create_all(bind=engine)
 
 app = FastAPI(title="Portfolio API")
 
-# Configure CORS to accept requests from the React frontend
+# Configure CORS to accept requests from any frontend (including Vercel)
 app.add_middleware(
     CORSMiddleware,
     allow_origins=["*"],
@@ -39,7 +40,28 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-# --- Login Endpoint ---
+# --- Startup Event: Create Initial Admin ---
+@app.on_event("startup")
+def create_initial_admin():
+    db = SessionLocal()
+    try:
+        admin_username = os.getenv("ADMIN_USERNAME")
+        admin_password = os.getenv("ADMIN_PASSWORD")
+        
+        if admin_username and admin_password:
+            admin_user = db.query(models.User).filter(models.User.username == admin_username).first()
+            if not admin_user:
+                hashed_password = auth.get_password_hash(admin_password)
+                new_admin = models.User(username=admin_username, hashed_password=hashed_password)
+                db.add(new_admin)
+                db.commit()
+                print("Initial admin user created successfully!")
+            else:
+                print("Admin user already exists.")
+    except Exception as e:
+        print(f"Error creating initial admin: {e}")
+    finally:
+        db.close()
 
 @app.post("/api/login")
 def login(form_data: OAuth2PasswordRequestForm = Depends()):
