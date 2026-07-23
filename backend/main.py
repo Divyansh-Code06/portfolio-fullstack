@@ -46,7 +46,7 @@ def create_initial_admin():
     db = SessionLocal()
     try:
         admin_username = os.getenv("ADMIN_USERNAME")
-        admin_password = os.getenv("ADMIN_PASSWORD")
+        admin_password = os.getenv("ADMIN_PASSWORD_HASH")
         
         if admin_username and admin_password:
             admin_user = db.query(models.User).filter(models.User.username == admin_username).first()
