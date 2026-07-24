@@ -18,7 +18,7 @@ export const getImageKitAuth = async () => {
     const token = localStorage.getItem('access_token');
 
     // 2. Pass the token in the Authorization header
-    const response = await fetch('http://localhost:8000/api/imagekit-auth', {
+    const response = await fetch('https://portfolio-fullstack-jri9.onrender.com/api/imagekit-auth', {
       headers: {
         'Authorization': `Bearer ${token}`
       }

@@ -21,7 +21,7 @@ const Login = () => {
       formData.append('username', username);
       formData.append('password', password);
 
-      const res = await axios.post('http://localhost:8000/api/login', formData, {
+      const res = await axios.post('https://portfolio-fullstack-jri9.onrender.com/api/login', formData, {
         headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
       });
 
