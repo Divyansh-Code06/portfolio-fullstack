@@ -24,7 +24,7 @@ const Hero = () => {
           
           {/* Right Side: Headline & CTA */}
           <div className="w-full md:w-1/2 text-center md:text-left">
-            <a href="YOUR_CERTIFICATE_LINK_HERE" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-cyan-500/30 bg-cyan-500/10 text-cyan-400 text-sm font-medium mb-6 shadow-[0_0_15px_rgba(0,240,255,0.15)] backdrop-blur-sm cursor-pointer transition-all duration-300 hover:scale-105 hover:shadow-[0_0_25px_rgba(0,240,255,0.3)]">
+            <a href="https://ik.imagekit.io/pz15ylxdf/Divyansh%20Singh.pdf" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-cyan-500/30 bg-cyan-500/10 text-cyan-400 text-sm font-medium mb-6 shadow-[0_0_15px_rgba(0,240,255,0.15)] backdrop-blur-sm cursor-pointer transition-all duration-300 hover:scale-105 hover:shadow-[0_0_25px_rgba(0,240,255,0.3)]">
               <Terminal size={16} />
               <span>Ex-Google Ambassador</span>
             </a>
